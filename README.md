@@ -216,4 +216,4 @@ python -m http.server 8000 --directory static
 
 ## 许可证
 
-MIT License。本项目基于 [willow-god/check-flink](https://github.com/willow-god/check-flink) 改进，原项目版权与许可声明保留在 `LICENSE` 中。
+MIT License。
