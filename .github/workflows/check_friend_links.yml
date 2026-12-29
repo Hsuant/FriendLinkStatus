@@ -15,10 +15,10 @@ jobs:
 
     steps:
     - name: Pull latest repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: Cache pip packages
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ~/.cache/pip
         key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
@@ -26,7 +26,7 @@ jobs:
           ${{ runner.os }}-pip-
 
     - name: Install python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: '3.12'
 
@@ -36,7 +36,7 @@ jobs:
         pip install -r requirements.txt
     
     - name: Download result.json artifact
-      uses: dawidd6/action-download-artifact@v6
+      uses: dawidd6/action-download-artifact@v28
       with:
         github_token: ${{secrets.GITHUB_TOKEN}}
         branch: main
@@ -51,7 +51,7 @@ jobs:
         python main.py
 
     - name: Upload result.json as artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: 'result_json'
         path: './result.json'
