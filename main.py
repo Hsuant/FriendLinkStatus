@@ -5,7 +5,7 @@ import logging
 import requests
 import warnings
 from queue import Queue
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
 import concurrent.futures
 
@@ -159,6 +159,17 @@ def handle_api_requests(session):
         results.append(item)
     return results
 
+def daily_history(previous, previous_timestamp, today, latency):
+    """保留最近 90 个自然日的最差延迟，失效优先于任意可用延迟。"""
+    first = (today - timedelta(days=89)).isoformat()
+    day = today.isoformat()
+    history = dict(previous.get("history", {}))
+    if previous_timestamp and "latency" in previous:
+        history.setdefault(previous_timestamp[:10], previous["latency"])
+    earlier = history.get(day, latency)
+    history[day] = -1 if min(earlier, latency) < 0 else max(earlier, latency)
+    return {date: value for date, value in history.items() if first <= date <= day}
+
 def main():
     try:
         link_list = fetch_origin_data()
@@ -181,6 +192,7 @@ def main():
                         results[idx] = (item, updated_item['latency'])
                         break
 
+        checked_at = datetime.now(timezone(timedelta(hours=8)))
         current_links = {item['link'] for item in link_list}
         link_status = []
 
@@ -200,7 +212,10 @@ def main():
                     'name': name,
                     'link': link,
                     'latency': latency,
-                    'fail_count': fail_count
+                    'fail_count': fail_count,
+                    'history': daily_history(
+                        prev_entry, previous_results.get("timestamp"), checked_at.date(), latency
+                    )
                 })
             except Exception as e:
                 logging.error(f"处理链接时发生错误: {item}, 错误: {e}")
@@ -210,7 +225,7 @@ def main():
         accessible = sum(1 for x in link_status if x["latency"] != -1)
         total = len(link_status)
         output = {
-            "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "timestamp": checked_at.strftime("%Y-%m-%d %H:%M:%S"),
             "accessible_count": accessible,
             "inaccessible_count": total - accessible,
             "total_count": total,
