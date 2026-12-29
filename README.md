@@ -1,12 +1,14 @@
 <h1 align="center">
-  <a href="https://friend-link-status.vercel.app/"><img src="docs/screenshots/cover.png" alt="FriendLinkStatus · 友链延迟与 90 天状态监测" width="100%"></a>
+  <a href="https://links.blog.devnest.top/"><img src="docs/screenshots/cover.png" alt="FriendLinkStatus · 友链延迟与 90 天状态监测" width="100%"></a>
 </h1>
 
 <p align="center">
-  <strong><a href="https://friend-link-status.vercel.app/">在线查看</a></strong>
-  · <a href="https://friend-link-status.vercel.app/result.json">检测结果</a>
+  <strong><a href="https://links.blog.devnest.top/">在线查看</a></strong>
+  · <a href="https://links.blog.devnest.top/result.json">检测结果</a>
   · <a href="#部署指南">部署指南</a>
-  · <a href="#本地预览">本地预览</a>
+  · <a href="#本地预览">本地预览</a><br>
+  · <a href="https://www.devnest.top/">个人主页</a>
+  · <a href="https://blog.devnest.top/">博客</a>
 </p>
 
 **早上失联，晚上恢复。今天该标什么颜色？**
@@ -192,4 +194,4 @@ python -m http.server 8000 --bind 127.0.0.1 --directory static
 
 ## 许可证与致谢
 
-基于 [willow-god/check-flink](https://github.com/willow-god/check-flink) 改进，状态条设计参考 [GitHub Status](https://www.githubstatus.com/)。本项目采用 [MIT 许可证](LICENSE)。
+本项目采用 [MIT 许可证](LICENSE)。
