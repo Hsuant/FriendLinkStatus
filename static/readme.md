@@ -1,6 +1,6 @@
 # 静态分支说明
 
-本分支为纯静态输出，包含状态页静态资源和由 `Hsuant/CDN` 友链数据生成的最新 `result.json`。可以将本分支部署到任意支持静态文件托管的平台或自建服务器，例如：
+本分支为纯静态输出，包含状态页静态资源和由配置的友链清单生成的最新 `result.json`。可以将本分支部署到任意支持静态文件托管的平台或自建服务器，例如：
 
 - [GitHub Pages](https://pages.github.com/)
 - [Vercel](https://vercel.com/)

@@ -72,6 +72,7 @@ function normalizeData(raw) {
   });
 
   return {
+    sourceUrl: raw.source_url && safeExternalUrl(raw.source_url),
     timestamp: typeof raw.timestamp === "string" ? raw.timestamp.trim() : "",
     items,
     counts: { ...counts, total: items.length },

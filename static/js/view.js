@@ -165,6 +165,9 @@ export function renderList({ items, counts }, days, filters) {
 }
 
 export function renderOverview(data) {
+  document.querySelectorAll("a[data-source]").forEach((link) => {
+    link.href = data.sourceUrl || "./result.json";
+  });
   const { counts } = data;
   els.filterCountAll.textContent = String(counts.total);
   els.filterCountHealthy.textContent = String(counts.healthy);

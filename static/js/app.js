@@ -112,4 +112,18 @@ els.sortSelect.addEventListener("change", () => {
 els.clearFilters.addEventListener("click", resetFilters);
 els.year.textContent = String(new Date().getFullYear());
 
+const site = window.statusSite || {};
+document.getElementById("site-owner").textContent = site.owner || "FriendLinkStatus";
+if (site.project) {
+  document.querySelectorAll("[data-project]").forEach((link) => {
+    link.href = site.project;
+    link.hidden = false;
+  });
+}
+if (site.apply) {
+  const apply = document.querySelector(".apply-link");
+  apply.href = site.apply;
+  apply.hidden = false;
+}
+
 loadResult();

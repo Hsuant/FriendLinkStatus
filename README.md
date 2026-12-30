@@ -3,13 +3,13 @@
 </h1>
 
 <p align="center">
-  <span style="white-space:nowrap"><strong><a href="https://links.blog.devnest.top/">在线查看</a></strong></span>
-  · <span style="white-space:nowrap"><a href="https://github.com/Hsuant/FriendLinks/issues/new?template=template_friend.yaml">申请友链</a></span>
-  · <span style="white-space:nowrap"><a href="https://links.blog.devnest.top/result.json">检测结果</a></span><br>
+  <span style="white-space:nowrap"><strong><a href="https://links.blog.devnest.top/">原项目演示</a></strong></span>
+  · <span style="white-space:nowrap"><a href="#添加友链">添加友链</a></span>
+  · <span style="white-space:nowrap"><a href="https://links.blog.devnest.top/result.json">演示数据</a></span><br>
   <span style="white-space:nowrap"><a href="#部署指南">部署指南</a></span>
   · <span style="white-space:nowrap"><a href="#本地预览">本地预览</a></span>
-  · <span style="white-space:nowrap"><a href="https://www.devnest.top/">个人主页</a></span>
-  · <span style="white-space:nowrap"><a href="https://blog.devnest.top/">博客</a></span>
+  · <span style="white-space:nowrap"><a href="https://www.devnest.top/">作者主页</a></span>
+  · <span style="white-space:nowrap"><a href="https://blog.devnest.top/">作者博客</a></span>
 </p>
 
 **早上失联，晚上恢复。今天该标什么颜色？**
@@ -66,32 +66,32 @@
 
 ## 添加友链
 
-状态页是展示入口，**友链的申请、检查、审核与发布都在 [Hsuant/FriendLinks](https://github.com/Hsuant/FriendLinks) 完成**。页面不收集表单，也不直接修改友链数据。
+状态页展示检测结果，申请和审核由站长指定的 FriendLinks 仓库处理。页面不收集表单，也不直接修改友链数据。
 
-- **页面入口**　点击 [在线状态页](https://links.blog.devnest.top/) 中「友链列表」右上角的蓝色 **添加友链** 按钮。无论列表已有数据、尚为空，还是当前读取失败，这个按钮都会保留。
-- **直接申请**　打开 [友链申请模板](https://github.com/Hsuant/FriendLinks/issues/new?template=template_friend.yaml)，登录 GitHub 后按模板填写。模板包含友链信息、友链页面地址，以及可选的订阅地址和友链仓库。收录要求、示例和具体字段均以模板说明为准。
-- **后续流程**　提交或编辑 Issue 后，FriendLinks 的 Actions 会自动检查链接与头像，并把报告评论在同一条 Issue。自动检查通过只表示地址可达，维护者人工审核并添加 `active` 标签后才会发布到 CDN。[最新检测结果](https://links.blog.devnest.top/result.json) 会反映已发布友链的可用性。
+- **页面入口**　点击部署后的状态页中「友链列表」右上角的蓝色 **添加友链** 按钮。无论列表已有数据、尚为空，还是当前读取失败，这个按钮都会保留。
+- **直接申请**　在站长的 FriendLinks 仓库选择 **Issues → New issue → 友链模板**。模板包含友链信息、友链页面地址，以及可选的订阅地址和友链仓库。收录要求、示例和具体字段均以模板说明为准。
+- **后续流程**　提交或编辑 Issue 后，FriendLinks 的 Actions 会自动检查链接与头像，并把报告评论在同一条 Issue。自动检查通过只表示地址可达，维护者人工审核并添加 `active` 标签后才会发布到 CDN。状态页的 `result.json` 会反映已发布友链的可用性。
 
 > 友链目前为空时，状态页显示「暂无已发布友链」是正常现象。发布首条友链后的下一次检测会自动将其显示在列表中。
 
 ## 从友链到状态页
 
-[FriendLinks](https://github.com/Hsuant/FriendLinks) 发布友链，[Hsuant/CDN](https://github.com/Hsuant/CDN) 提供清单，GitHub Actions 负责检测。**托管端只需要提供静态文件**，无需常驻 Python 服务、数据库或前端构建工具。
+[FriendLinks](https://github.com/Hsuant/FriendLinks) 发布友链，你指定的 CDN 仓库提供清单，GitHub Actions 负责检测。**托管端只需要提供静态文件**，无需常驻 Python 服务、数据库或前端构建工具。
 
 | 环节 | 工作方式 |
 | --- | --- |
-| 申请收录 | 在 FriendLinks 提交 [Issue 申请](https://github.com/Hsuant/FriendLinks/issues/new?template=template_friend.yaml)，经自动检查和人工审核后发布。 |
-| 读取清单 | [main.py](main.py) 读取 [links/active.json](https://raw.githubusercontent.com/Hsuant/CDN/main/links/active.json)，只使用 v1 清单中的 `title` 与 `link`。 |
-| 检测延迟 | [工作流](.github/workflows/check_friend_links.yml) 计划在每天北京时间 **09:00、21:00** 并发检测，也可以[手动运行](https://github.com/Hsuant/FriendLinkStatus/actions/workflows/check_friend_links.yml)。 |
+| 申请收录 | 在 FriendLinks 提交 Issue 申请，经自动检查和人工审核后发布。 |
+| 读取清单 | [main.py](main.py) 读取配置的公开清单 `links/active.json`，只使用 v1 清单中的 `title` 与 `link`。 |
+| 检测延迟 | [工作流](.github/workflows/check_friend_links.yml) 计划在每天北京时间 **09:00、21:00** 并发检测，也可由 FriendLinks 联动触发或手动运行。多次触发时串行检测，避免旧结果覆盖新名单。 |
 | 合并历史 | 从上一次的 `result_json` 构件恢复记录，按完整链接匹配站点，将近 90 天的结果写入新的 `result.json`。 |
-| 发布页面 | 工作流将 [static/](static/) 和 `result.json` 一起推送到 [page 分支](https://github.com/Hsuant/FriendLinkStatus/tree/page)，由 Vercel 自动部署。 |
+| 发布页面 | 工作流将 [static/](static/) 和 `result.json` 一起推送到 当前仓库的 `page` 分支，由 Vercel 自动部署。 |
 
 <details>
 <summary><strong>查看数据源和 result.json 示例</strong></summary>
 
 ### 输入清单
 
-数据源地址固定在 [main.py](main.py) 的 `SOURCE_URL` 常量中，无需配置同名 Secret。使用自己的清单时，修改该常量并保持以下格式。
+自定义数据源须提供以下格式的公开 JSON 清单。
 
 ```json
 {
@@ -109,6 +109,7 @@
 
 ```json
 {
+  "source_url": "https://example.org/links/active.json",
   "timestamp": "2026-12-29 21:00:00",
   "accessible_count": 1,
   "inaccessible_count": 0,
@@ -179,17 +180,46 @@ FriendLinkStatus/
 
 ## 部署指南
 
+### 配置页面入口
+
+Fork 后，项目链接和检测请求的 User-Agent 使用当前仓库地址。默认从清单同目录的 `site.json` 读取 FriendLinks 的站名和申请仓库。可在 **Settings → Secrets and variables → Actions → Variables** 覆盖以下值。
+
+| 变量 | 默认值 | 用途 |
+| --- | --- | --- |
+| `SITE_SOURCE_URL` | 与 `active.json` 同目录的 `site.json` | 可填公开的完整 URL，或填 `off` 独立部署并跳过读取。 |
+| `FRIEND_LINKS_REPO` | `issues_repo`，缺失时用 `<owner>/FriendLinks` | 接收申请的仓库，例如 `my-org/blog-links`。该仓库需要启用 Issues 并提供 `template_friend.yaml`。 |
+| `SITE_NAME` | `title`，缺失时用当前仓库所有者 | 页脚署名 |
+
+**独立部署**只需要提供上文的 v1 名单。没有 `site.json`、读取失败或字段无效时仍会正常检测。自动查找仅适用于以 `/active.json` 结尾的清单地址。显式设置的 `SITE_NAME` 和 `FRIEND_LINKS_REPO` 优先。联动部署时，在 FriendLinks 的 `config.yml` 维护 `site.title` 和 `issues.repo` 即可，数据在下次检测时更新。博客可直接从 `active.json` 获取名单，仅按链接从 `result.json` 补充状态。
+
+每次运行 `main.py` 都会在 `static/site.js` 生成页面所需的公开信息。即使 `result.json` 加载失败，仍可使用申请入口。变量修改后请重新运行工作流。
+
+### 选择友链清单
+
+同账号下默认跟随 `<owner>/FriendLinks` 的公开 `config.yml`。例如把 FriendLinks 的 `config.yml` 中的 `cdn.repo` 设为 `my-org/blog-assets` 后，本项目会读取 `my-org/blog-assets` 的 `main/links/active.json`。上游改名或跨账号时，在 **Settings → Secrets and variables → Actions → Variables** 设置 `FRIEND_LINKS_REPO` 指定上游仓库。该变量同时覆盖申请入口。
+
+按以下顺序使用第一个非空值。
+
+1. 本仓库的 `CDN_SOURCE_URL`，填写公开清单的完整地址，例如 `https://example.org/links/active.json`。
+2. 本仓库的 `CDN_REPO`，填写 `owner/repo`。
+3. 本次工作流的 `cdn_repo` 输入。FriendLinks 联动时传入实际发布仓库，手动运行时可留空。
+4. 上游默认分支 `config.yml` 中的 `cdn.repo`。未配置或文件返回 404 时使用上游所有者名下的 `CDN` 仓库。
+
+**自动跟随**时清空前两项。定时运行和未填写输入的手动运行无法读取上游的 Actions Variables，请把长期地址写入 FriendLinks 的 `config.yml`。上游请求超时或配置无效时，本轮停止发布，避免用其他名单覆盖已有页面。
+
+**独立部署**时设置前两项之一即可跳过上游查询。清单地址会显示在状态页上，请勿包含凭据。`SITE_SOURCE_URL=off` 只关闭本站信息读取。
+
 ### 1. 在 GitHub 生成静态页面
 
 1. 确认仓库已启用 Actions，且工作流有写入仓库内容的权限。可在 **Settings → Actions → General → Workflow permissions** 中检查。
 2. 打开 **Actions → Check Links and Generate JSON → Run workflow**，选择 `main` 运行。
-3. 等待工作流完成，确认 `page` 分支根目录包含 `index.html`、`css/`、`js/`、`skyline.svg`、`favicon.ico` 和 `result.json`。
+3. 等待工作流完成，确认 `page` 分支根目录包含 `index.html`、`site.js`、`css/`、`js/`、`skyline.svg`、`favicon.ico` 和 `result.json`。
 
 > 请在 `main` 分支修改前端源码。页面结构、样式与脚本分别位于 [static/index.html](static/index.html)、[static/css/](static/css/) 和 [static/js/](static/js/)。工作流会复制整个 `static/` 目录并强制更新 `page` 分支，直接在该分支进行的修改会被覆盖。
 
 ### 2. 在 Vercel 发布
 
-导入 `Hsuant/FriendLinkStatus` 或自己的仓库副本。进入项目 **Settings → Environments → Production**，将生产分支设为 `page`。在 **Build and Deployment** 中设置静态托管参数。
+导入自己的 FriendLinkStatus 仓库。进入项目 **Settings → Environments → Production**，将生产分支设为 `page`。在 **Build and Deployment** 中设置静态托管参数。
 
 | 设置 | 值 |
 | --- | --- |
@@ -216,7 +246,7 @@ FriendLinkStatus/
 
 ## 本地预览
 
-在仓库根目录使用 Python 3.12 执行以下命令。脚本会读取已发布的清单并生成 `result.json`。
+在仓库根目录将 [.env.example](.env.example) 复制为 `.env`，填写 `FRIEND_LINKS_REPO` 跟随公开配置，或填写 `CDN_REPO`、`CDN_SOURCE_URL` 固定数据源。也可直接设置同名环境变量。本地可用 `GITHUB_REPOSITORY=alice/status` 模拟当前仓库。未提供仓库信息时，页面会隐藏无法推断的项目和申请入口。使用 Python 3.12 执行以下命令生成 `result.json`。
 
 ```bash
 python -m pip install -r requirements.txt
