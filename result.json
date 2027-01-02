@@ -1,0 +1,31 @@
+{
+    "source_url": "https://raw.githubusercontent.com/Hsuant/CDN/main/links/active.json",
+    "timestamp": "2027-01-02 15:23:46",
+    "accessible_count": 2,
+    "inaccessible_count": 0,
+    "total_count": 2,
+    "link_status": [
+        {
+            "name": "Boshaw's Blog",
+            "link": "https://boshaw04.github.io/",
+            "latency": 0.12,
+            "fail_count": 0,
+            "history": {
+                "2027-01-01": 0.09,
+                "2027-01-02": 0.13
+            }
+        },
+        {
+            "name": "Hsuant",
+            "link": "https://blog.devnest.top",
+            "latency": 1.25,
+            "fail_count": 0,
+            "history": {
+                "2026-12-30": 0.98,
+                "2026-12-31": 1.22,
+                "2027-01-01": 1.26,
+                "2027-01-02": 1.25
+            }
+        }
+    ]
+}

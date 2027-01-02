@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="googlebot" content="noindex" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f4f7fc" />
+    <meta
+      name="description"
+      content="查看已发布友链的可用性与响应延迟。"
+    />
+    <title>友链状态 · FriendLinkStatus</title>
+    <link rel="icon" href="./favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="./css/page.css" />
+    <link rel="stylesheet" href="./css/directory.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+    <script src="./site.js" defer></script>
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M20 11a8 8 0 0 0-14.9-4" />
+        <path d="M4 4v4h4" />
+        <path d="M4 13a8 8 0 0 0 14.9 4" />
+        <path d="M20 20v-4h-4" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M15 3h6v6" />
+        <path d="M10 14 21 3" />
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 8v4" />
+        <path d="M12 16h.01" />
+      </symbol>
+      <symbol id="i-link" viewBox="0 0 24 24">
+        <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
+        <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
+      </symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="shell topbar">
+        <a class="brand" href="./" aria-label="FriendLinkStatus 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>
+          </span>
+          <span class="brand-name">FriendLinkStatus</span>
+        </a>
+
+        <nav class="top-links" aria-label="相关链接">
+          <a data-source href="./result.json" target="_blank" rel="noopener noreferrer" aria-label="友链数据源">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <ellipse cx="12" cy="5" rx="8" ry="3"/>
+              <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/>
+            </svg>
+            <span>数据源</span>
+          </a>
+          <a data-project hidden target="_blank" rel="noopener noreferrer" aria-label="GitHub 项目仓库">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.06c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.69 2.58 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.44-.28-5-1.22-5-5.44 0-1.2.42-2.18 1.13-2.95-.12-.28-.5-1.4.1-2.91 0 0 .93-.3 3.03 1.13a10.6 10.6 0 0 1 5.52 0c2.1-1.43 3.02-1.13 3.02-1.13.61 1.51.23 2.63.12 2.91.7.77 1.12 1.75 1.12 2.95 0 4.23-2.57 5.16-5.02 5.43.4.34.75 1.01.75 2.04v3.02c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="shell">
+      <section class="page-head" aria-labelledby="page-title">
+        <h1 id="page-title">友链状态</h1>
+        <p class="page-description">监测友链可用性与响应延迟，每 12 小时自动检测一次。</p>
+        <div class="page-meta">
+          <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+          <span>最近检测</span>
+          <time id="updated-at">读取中…</time>
+          <span id="updated-relative" class="updated-relative" hidden></span>
+          <button id="refresh-button" class="refresh-button" type="button" aria-label="刷新检测结果" title="重新读取最新检测结果">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+            <span>刷新</span>
+          </button>
+        </div>
+      </section>
+
+      <noscript>
+        <p>状态页需要启用 JavaScript 才能读取 result.json 并展示检测结果。</p>
+      </noscript>
+
+      <div id="notice-banner" class="notice" role="status" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+        <span id="notice-text"></span>
+      </div>
+
+      <section class="overview-card" aria-labelledby="overview-title">
+        <div class="overview-top">
+          <div class="availability">
+            <div class="gauge">
+              <svg viewBox="0 0 80 80" aria-hidden="true">
+                <circle cx="40" cy="40" r="36" />
+                <circle id="gauge-value" cx="40" cy="40" r="36" pathLength="100" stroke-dasharray="0 100" />
+              </svg>
+              <strong id="availability-value" data-tone="empty">—</strong>
+            </div>
+            <div>
+              <h2 id="overview-title" class="overview-label">整体可用率</h2>
+              <p id="availability-detail" class="availability-detail">正在读取结果…</p>
+            </div>
+          </div>
+
+          <dl class="metrics">
+            <div class="metric is-healthy">
+              <dt><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>正常</dt>
+              <dd id="metric-healthy">—</dd>
+            </div>
+            <div class="metric is-slow">
+              <dt><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>慢速</dt>
+              <dd id="metric-slow">—</dd>
+            </div>
+            <div class="metric is-offline">
+              <dt><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>失效</dt>
+              <dd id="metric-offline">—</dd>
+            </div>
+            <div class="metric">
+              <dt>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 18a10 10 0 1 1 18 0M12 14l4-5"/><circle cx="12" cy="14" r="1"/>
+                </svg>
+                平均延迟
+              </dt>
+              <dd id="metric-latency">—</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="directory" aria-labelledby="directory-title">
+        <div class="section-head">
+          <h2 id="directory-title">
+            <svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg>
+            友链列表
+          </h2>
+          <p id="result-summary" class="result-summary" aria-live="polite">正在读取检测结果…</p>
+          <a
+            class="state-action apply-link"
+            hidden
+            target="_blank"
+            rel="noopener noreferrer"
+            title="在 GitHub 填写友链申请（在新窗口打开）"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            添加友链
+          </a>
+        </div>
+
+        <div id="toolbar" class="toolbar" hidden>
+          <div class="search-field">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <label class="visually-hidden" for="search-input">搜索友链</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="搜索名称或域名"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="clear-search" class="clear-search" type="button" aria-label="清空搜索" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+            </button>
+          </div>
+
+          <div class="filters" role="group" aria-label="按状态筛选">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">
+              全部 <span class="filter-count" id="filter-count-all">0</span>
+            </button>
+            <button class="filter" type="button" data-filter="healthy" aria-pressed="false">
+              正常 <span class="filter-count" id="filter-count-healthy">0</span>
+            </button>
+            <button class="filter" type="button" data-filter="slow" aria-pressed="false">
+              慢速 <span class="filter-count" id="filter-count-slow">0</span>
+            </button>
+            <button class="filter" type="button" data-filter="offline" aria-pressed="false">
+              失效 <span class="filter-count" id="filter-count-offline">0</span>
+            </button>
+          </div>
+
+          <label class="sort-field" for="sort-select">
+            <span>排序</span>
+            <select id="sort-select">
+              <option value="attention">异常优先</option>
+              <option value="latency-desc">延迟从高到低</option>
+              <option value="latency-asc">延迟从低到高</option>
+              <option value="fail">连续失效优先</option>
+              <option value="name">名称 A–Z</option>
+            </select>
+            <svg class="icon select-chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+          </label>
+        </div>
+
+        <div id="loading-state" class="loading-state" role="status" aria-live="polite">
+          <p class="loading-head">
+            <span class="spinner" aria-hidden="true"></span>
+            正在读取最新检测结果…
+          </p>
+          <div class="skeleton-row" aria-hidden="true">
+            <span class="skeleton-block skeleton-status"></span>
+            <span class="skeleton-site">
+              <span class="skeleton-block"></span>
+              <span class="skeleton-block"></span>
+            </span>
+            <span class="skeleton-block skeleton-latency"></span>
+            <span class="skeleton-block skeleton-result"></span>
+            <span class="skeleton-block skeleton-action"></span>
+          </div>
+          <div class="skeleton-row" aria-hidden="true">
+            <span class="skeleton-block skeleton-status"></span>
+            <span class="skeleton-site">
+              <span class="skeleton-block"></span>
+              <span class="skeleton-block"></span>
+            </span>
+            <span class="skeleton-block skeleton-latency"></span>
+            <span class="skeleton-block skeleton-result"></span>
+            <span class="skeleton-block skeleton-action"></span>
+          </div>
+          <div class="skeleton-row" aria-hidden="true">
+            <span class="skeleton-block skeleton-status"></span>
+            <span class="skeleton-site">
+              <span class="skeleton-block"></span>
+              <span class="skeleton-block"></span>
+            </span>
+            <span class="skeleton-block skeleton-latency"></span>
+            <span class="skeleton-block skeleton-result"></span>
+            <span class="skeleton-block skeleton-action"></span>
+          </div>
+          <div class="skeleton-row" aria-hidden="true">
+            <span class="skeleton-block skeleton-status"></span>
+            <span class="skeleton-site">
+              <span class="skeleton-block"></span>
+              <span class="skeleton-block"></span>
+            </span>
+            <span class="skeleton-block skeleton-latency"></span>
+            <span class="skeleton-block skeleton-result"></span>
+            <span class="skeleton-block skeleton-action"></span>
+          </div>
+        </div>
+
+        <div id="error-state" class="state-panel" role="alert" hidden>
+          <span class="state-icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-alert"></use></svg>
+          </span>
+          <h3>无法读取检测结果</h3>
+          <p id="error-message">没有找到 result.json，或文件格式不正确。请稍后重试。</p>
+          <button id="retry-button" class="state-action" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+            重新读取
+          </button>
+        </div>
+
+        <div id="empty-state" class="state-panel" hidden>
+          <svg class="inbox" viewBox="0 0 196 116" aria-hidden="true">
+            <defs>
+              <linearGradient id="tray" x2="0" y2="1">
+                <stop stop-color="#e7f2ff"/><stop offset="1" stop-color="#b2d1ff"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="98" cy="104" rx="75" ry="7" fill="#edf4ff"/>
+            <path d="M17 88a14 14 0 0 1 12-21 22 22 0 0 1 28-24 45 45 0 0 1 87 7 19 19 0 0 1 23 17 13 13 0 0 1 11 21" fill="#f1f7ff"/>
+            <g stroke="#78aaff" stroke-linecap="round" stroke-width="2">
+              <path d="M32 38h10m-5-5v10m124-14h8m-4-4v8M53 15l3 4m-11 4 5 2"/>
+              <circle cx="152" cy="44" r="2"/><circle cx="26" cy="61" r="1"/>
+            </g>
+            <g stroke="#76a6f3" stroke-width="1.6" stroke-linejoin="round">
+              <path d="m44 75 14-29q2-4 7-4h66q5 0 7 4l14 29v21H44Z" fill="#8ebaff"/>
+              <g transform="rotate(-9 98 50)">
+                <rect x="67" y="16" width="62" height="70" rx="7" fill="white"/>
+                <path d="M81 65h34M81 73h21" stroke="#c5dcff" stroke-width="3" stroke-linecap="round"/>
+                <use href="#i-link" x="81" y="23" width="34" height="34" fill="none" stroke="#397bf2" stroke-width="2.3" stroke-linecap="round"/>
+              </g>
+              <path d="M44 74h34q3 0 4 3 2 7 9 7h14q7 0 9-7 1-3 4-3h34v21a8 8 0 0 1-8 8H52a8 8 0 0 1-8-8Z" fill="url(#tray)"/>
+            </g>
+          </svg>
+          <h3>暂无已发布友链</h3>
+          <p>友链发布后，下一次检测结果会自动显示在这里。</p>
+          <a
+            class="state-action"
+            data-source href="./result.json"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
+            查看数据源
+          </a>
+        </div>
+
+        <div id="filter-empty" class="state-panel" hidden>
+          <span class="state-icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-search"></use></svg>
+          </span>
+          <h3>没有符合条件的友链</h3>
+          <p id="filter-empty-text">换一个关键词，或清除筛选条件后再看看。</p>
+          <button id="clear-filters" class="state-action" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+            清除搜索和筛选
+          </button>
+        </div>
+
+        <div id="list-panel" class="list-panel" hidden>
+          <div class="list-head">
+            <span>近 90 天 · 每格代表一天，失效优先</span>
+            <div class="legend">
+              <span class="is-healthy">≤ 4 秒</span>
+              <span class="is-slow">&gt; 4 秒</span>
+              <span class="is-offline">不可达</span>
+              <span>无记录</span>
+            </div>
+          </div>
+          <div id="link-grid" class="link-grid" role="list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell site-footer">
+      <p>
+        由
+        <a href="https://github.com/features/actions" target="_blank" rel="nofollow noopener noreferrer">GitHub Actions</a>
+        每 12 小时检测，数据来自
+        <a data-source href="./result.json" target="_blank" rel="noopener noreferrer">友链清单</a>
+      </p>
+      <p>
+        © <span id="year"></span> <span id="site-owner"></span>
+        <a data-project hidden target="_blank" rel="nofollow noopener noreferrer">FriendLinkStatus</a>
+        · MIT License
+      </p>
+    </footer>
+
+    <template id="link-row-template">
+      <article class="link-row" role="listitem">
+        <div class="site-cell">
+          <h3 class="site-name">
+            <a class="site-link" target="_blank" rel="noopener noreferrer nofollow">
+              <span></span>
+              <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
+            </a>
+          </h3>
+          <p class="site-host"></p>
+        </div>
+        <div class="latency-cell">
+          <span class="latency-label">最新延迟</span>
+        </div>
+        <div class="history">
+          <div class="history-strip" role="slider" tabindex="0" aria-valuemin="0"></div>
+          <div class="history-axis">
+            <span></span>
+            <output></output>
+            <span>今天</span>
+          </div>
+        </div>
+      </article>
+    </template>
+  </body>
+</html>
